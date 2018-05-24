@@ -11,6 +11,7 @@ _x steht hier für einen Namen oder Nummer_
 class pta_sector_x {
     name="sector_X";
     marker="pta_sector_X";
+    attackTargets[] = {"pta_sector_X_attack"}; // Mind. 1 Marker definieren, der das Angriffsziel ist
     resource[] = {"Fuel"}; // Möglich hier sind: Diesel, Fuel, Kerosene
     tasks[] = {"pta_task_sector2"}; // Könnt ihr die Klassennamen der Tasks einfügen die in diesem Sektor sein sollen
     province[] = {"pta_province_1"}; // Provinzen können im moment ignoriert werden
@@ -24,13 +25,27 @@ class CfgSector {
 .......
 ```
 
-Damit die Tasks auch vom System platziert werden, setzt einfach einen Trigger mit der Größe von 400X400 um den Marker(denn ihr zuerst platziert habt).
-Activation: BLUFOR
-OnActivation: ["pta_sector_x"] call pta_framework_fnc_initTask // Hier sollte der class name des Sektors angegeben werden
-
-So und das wars der Sektor ist nun ready
 
 
+So und das wars der Sektor ist nun ready.
+
+# Task erstellung
+
+Die Taskerstellung ist fast genau so einfach wie, die für den Sektor.
+Alls erstes müsst ihr in den Ordner config und dort die Datei mit dem Namen CfgTaskSystem.hpp öffen.
+
+Nun könnt ihr euren Task hier eintragen:
+```cpp
+class pta_task_sectorX {
+      name = "Destroy AA"; //Name of the task
+      desc = "There are 2 AA's in the AO, destroy them!"; // Description of the task
+      markerName = "pta_task_sector2"; // The name of the empty marker that you have given in the mission
+      taskType = "kill"; //https://community.bistudio.com/wiki/Arma_3_Tasks_Overhaul#Default_Task_Types:_Actions
+      winCond = "(!alive (aa1)) && (!alive(aa2))"; // Hier könnt ihr die condition für den task eintragen !WICHTIG AA1 & AA2 SIND AUF DER MAP PLATZIERT UND HEISSEN AUCH SO
+      unit[] = {"pta_inf_ft", "pta_inf_squad", "pta_inf_squad"}; // Units die initial spawnen sollen.(Siehe dazu den Unitseintrag)
+    };
+```
+Die Tasks müssen nicht wie die Sektoren noch extra eingetragen werden. Die Tasks werden beim Sector angegeben.
 
 # !!!!ACHTUNG AB HIER NICHT WEITERLESEN, DIE NACHFOLGENDEN INFOS SIND VERALTET!!!!
 
